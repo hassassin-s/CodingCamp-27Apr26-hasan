@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Record</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Financial Record</h1>
+      <div id="balance-display">Balance: $0.00</div>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </header>
+    <main>
+      <section id="form-section">
+        <form id="transaction-form">
+          <input type="text" id="item-name" placeholder="Item name" />
+          <input type="number" id="item-amount" placeholder="Amount" min="0.01" step="0.01" />
+          <select id="item-category">
+            <option value="" disabled selected>Select category</option>
+          </select>
+          <button type="submit">Add Transaction</button>
+          <div id="form-errors" aria-live="polite"></div>
+        </form>
+      </section>
+      <section id="category-manager">
+        <h2>Categories</h2>
+        <div class="category-input-row">
+          <input type="text" id="category-input" placeholder="New category name" />
+          <button type="button" id="add-category-btn">Add</button>
+        </div>
+        <div id="category-errors" aria-live="polite"></div>
+        <ul id="category-list"></ul>
+      </section>
+      <section id="chart-section">
+        <canvas id="spending-chart"></canvas>
+        <div id="chart-placeholder" hidden>No spending data yet.</div>
+      </section>
+      <section id="history-section">
+        <div id="sort-control-wrapper">
+          <label for="sort-control">Sort by:</label>
+          <select id="sort-control">
+            <option value="default">Default</option>
+            <option value="amount-asc">Amount: Low to High</option>
+            <option value="amount-desc">Amount: High to Low</option>
+            <option value="category-asc">Category: A–Z</option>
+            <option value="category-desc">Category: Z–A</option>
+          </select>
+        </div>
+        <ul id="transaction-list"></ul>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
